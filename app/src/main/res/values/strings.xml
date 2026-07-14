@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Barber&amp;Beauty</string>
+
+    <!-- Login -->
+    <string name="login_titulo">Barber &amp; Beauty</string>
+    <string name="login_email_hint">Correo electrónico</string>
+    <string name="login_password_hint">Contraseña</string>
+    <string name="login_boton">Iniciar sesión</string>
+    <string name="login_error_vacios">Ingresa correo y contraseña</string>
+
+    <!-- Main / Tabs -->
+    <string name="app_toolbar_titulo">ReservasStyle</string>
+    <string name="accion_cerrar_sesion">Cerrar sesión</string>
+    <string name="tab_inicio">Inicio</string>
+    <string name="tab_citas">Citas</string>
+    <string name="tab_servicios">Servicios</string>
+    <string name="tab_usuarios">Usuarios</string>
+
+    <!-- Home -->
+    <string name="home_saludo_formato">Hola, %1$s</string>
+    <string name="home_resumen">Resumen de tu barbería</string>
+    <string name="home_stat_citas_hoy">Citas hoy</string>
+    <string name="home_stat_servicios_activos">Servicios activos</string>
+    <string name="home_stat_rol">Rol</string>
+
+    <!-- Citas -->
+    <string name="citas_titulo">Citas</string>
+    <string name="citas_vacio">Todavía no hay citas registradas.</string>
+    <string name="cita_cliente_formato">Cliente #%1$d</string>
+    <string name="cita_fecha_formato">Fecha: %1$s</string>
+    <string name="cita_hora_formato">%1$s - %2$s</string>
+    <string name="cita_sin_estado">Sin estado</string>
+
+    <!-- Servicios -->
+    <string name="servicios_titulo">Nuestros servicios</string>
+    <string name="servicios_vacio">Todavía no hay servicios disponibles.</string>
+    <string name="servicio_precio_formato">$%1$s</string>
+    <string name="servicio_horario_formato">%1$s - %2$s</string>
+
+    <!-- Usuarios -->
+    <string name="usuarios_titulo">Administrar usuarios</string>
+    <string name="usuarios_vacio">Todavía no hay usuarios registrados.</string>
+    <string name="usuario_nombre_formato">%1$s %2$s</string>
+    <string name="accion_agregar_usuario">Agregar usuario</string>
+
+    <!-- Genérico de estado -->
+    <string name="accion_reintentar">Reintentar</string>
+</resources>
