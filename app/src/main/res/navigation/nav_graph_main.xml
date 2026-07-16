@@ -12,7 +12,19 @@
     <fragment
         android:id="@+id/citasFragment"
         android:name="com.reservasstyle.app.ui.citas.CitasFragment"
-        android:label="@string/tab_citas" />
+        android:label="@string/tab_citas">
+
+        <action
+            android:id="@+id/action_citas_to_reservar"
+            app:destination="@id/reservarCitaFragment"/>
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/reservarCitaFragment"
+        android:name="com.reservasstyle.app.ui.reservar.ReservarCitaFragment"
+        android:label="Reservar Cita" />
+
 
     <fragment
         android:id="@+id/serviciosFragment"
