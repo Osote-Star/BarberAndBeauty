@@ -16,7 +16,6 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="@color/barberia_primary"
             android:title="@string/app_toolbar_titulo"
             android:titleTextColor="@color/barberia_on_primary"
             app:popupTheme="@style/ThemeOverlay.MaterialComponents.Light" />
@@ -38,3 +37,4 @@
         app:menu="@menu/bottom_nav_menu" />
 
 </LinearLayout>
+

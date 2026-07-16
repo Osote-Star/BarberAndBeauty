@@ -2,17 +2,7 @@
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/nav_graph_main"
-    app:startDestination="@id/homeFragment">
-
-    <fragment
-        android:id="@+id/homeFragment"
-        android:name="com.reservasstyle.app.ui.home.HomeFragment"
-        android:label="@string/tab_inicio" />
-
-    <fragment
-        android:id="@+id/citasFragment"
-        android:name="com.reservasstyle.app.ui.citas.CitasFragment"
-        android:label="@string/tab_citas" />
+    app:startDestination="@id/serviciosFragment">
 
     <fragment
         android:id="@+id/serviciosFragment"
@@ -20,8 +10,17 @@
         android:label="@string/tab_servicios" />
 
     <fragment
+        android:id="@+id/promocionesFragment"
+        android:name="com.reservasstyle.app.ui.promociones.PromocionesFragment"
+        android:label="@string/tab_promociones" />
+
+    <fragment
+        android:id="@+id/citasFragment"
+        android:name="com.reservasstyle.app.ui.citas.CitasFragment"
+        android:label="@string/tab_citas" />
+
+    <fragment
         android:id="@+id/usuariosFragment"
         android:name="com.reservasstyle.app.ui.usuarios.UsuariosFragment"
         android:label="@string/tab_usuarios" />
-
 </navigation>

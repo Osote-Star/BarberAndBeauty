@@ -1,0 +1,17 @@
+# Gradle
+.gradle/
+
+# Android Studio
+.idea/
+*.iml
+local.properties
+
+# Archivos de compilación
+build/
+**/build/
+
+# Logs
+*.log
+
+# Captures
+captures/
