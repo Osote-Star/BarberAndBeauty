@@ -11,6 +11,10 @@ import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.Path
+import okhttp3.MultipartBody
+import okhttp3.RequestBody
+import retrofit2.http.Multipart
+import retrofit2.http.Part
 
 /**
  * Endpoints consumidos de ApiReservasStyle.
@@ -32,11 +36,17 @@ interface ApiService {
     @GET("api/Auth/Usuarios")
     suspend fun getUsuarios(): Response<List<UsuarioResponse>>
 
-    // Registro de usuario: usa multipart/form-data (RegisterDTO + foto opcional).
-    // Se agrega cuando implementes la pantalla de "crear usuario" real:
-    // @Multipart
-    // @POST("api/Auth/register")
-    // suspend fun register(@PartMap datos: Map<String, RequestBody>, @Part foto: MultipartBody.Part?): Response<Unit>
+    @Multipart
+    @POST("api/Auth/register")
+    suspend fun register(
+        @Part("Nombre") nombre: RequestBody,
+        @Part("Apellido") apellido: RequestBody,
+        @Part("Email") email: RequestBody,
+        @Part("Password") password: RequestBody,
+        @Part("IdRol") idRol: RequestBody,
+        @Part("Telefono") telefono: RequestBody?,
+        @Part foto: MultipartBody.Part?
+    ): Response<Unit>
 
     // ---------- CITAS ----------
 

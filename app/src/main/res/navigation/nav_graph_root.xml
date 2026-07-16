@@ -16,6 +16,12 @@
         tools:layout="@layout/fragment_login" />
 
     <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.reservasstyle.app.ui.register.RegisterFragment"
+        android:label="Registro"
+        tools:layout="@layout/fragment_register" />
+
+    <fragment
         android:id="@+id/mainContainerFragment"
         android:name="com.reservasstyle.app.ui.main.MainContainerFragment"
         android:label="Main"

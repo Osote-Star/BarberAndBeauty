@@ -1,30 +1,23 @@
 package com.reservasstyle.app.domain.model
 
 /**
- * Roles contemplados por el sistema.
- *
- * ASUNCIÓN A VALIDAR: el backend no envía el nombre del rol en el login
- * (solo `idRol`), así que aquí se mapea el id -> rol.
- * Verifica en tu tabla "Roles" de la base de datos qué IdRol corresponde
- * a "Administrador" y cuál a "Operador", y ajusta el mapeo si es necesario.
+ * Roles del sistema, mapeados 1:1 contra la tabla Rol de la base de datos:
+ * 1 = Admin, 2 = Cliente, 3 = Empleado.
  */
-enum class UserRole {
-    ADMINISTRADOR,
-    OPERADOR,
-    DESCONOCIDO;
+enum class UserRole(val idRol: Int, val etiqueta: String) {
+    ADMINISTRADOR(1, "Administrador"),
+    CLIENTE(2, "Cliente"),
+    EMPLEADO(3, "Empleado"),
+    DESCONOCIDO(-1, "Desconocido");
 
     companion object {
-        fun fromIdRol(idRol: Int): UserRole = when (idRol) {
-            1 -> ADMINISTRADOR
-            2 -> OPERADOR
-            else -> DESCONOCIDO
-        }
+        fun fromIdRol(idRol: Int): UserRole = entries.firstOrNull { it.idRol == idRol } ?: DESCONOCIDO
+
+        /** Roles que se pueden elegir en el formulario de registro. */
+        fun seleccionables(): List<UserRole> = listOf(ADMINISTRADOR, CLIENTE, EMPLEADO)
     }
 }
 
-/**
- * Representa la sesión activa del usuario autenticado.
- */
 data class UserSession(
     val email: String,
     val token: String,

@@ -1,0 +1,52 @@
+# ===== Gradle =====
+.gradle/
+build/
+app/build/
+wear/build/
+out/
+
+# Wrapper: NO ignores gradle-wrapper.jar si lo llegas a generar/commitear;
+# aquí solo se ignoran los binarios descargados por Gradle, no la config.
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+
+# ===== Local config (específico de cada máquina, NUNCA subir) =====
+local.properties
+
+# ===== Android Studio / IntelliJ =====
+.idea/
+*.iml
+*.ipr
+*.iws
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# ===== Android =====
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+bin/
+gen/
+proguard/
+
+# ===== Logs =====
+*.log
+
+# ===== Keystore (nunca subir tus llaves de firma) =====
+*.jks
+*.keystore
+
+# ===== macOS / Windows basura del sistema =====
+.DS_Store
+Thumbs.db
+
+# ===== Kotlin / KSP =====
+.kotlin/
+
+# ===== Archivos temporales de este proyecto =====
+DEPENDENCIAS_A_AGREGAR.txt.bak
+*.tmp

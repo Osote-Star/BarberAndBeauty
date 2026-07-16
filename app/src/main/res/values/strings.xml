@@ -9,6 +9,17 @@
     <string name="login_boton">Iniciar sesión</string>
     <string name="login_error_vacios">Ingresa correo y contraseña</string>
 
+    <!-- Login -->
+    <string name="register_titulo">Crear cuenta</string>
+    <string name="register_nombre_hint">Nombre</string>
+    <string name="register_apellido_hint">Apellido</string>
+    <string name="register_telefono_hint">Teléfono (opcional)</string>
+    <string name="register_rol_label">Rol</string>
+    <string name="register_boton">Registrarme</string>
+    <string name="register_exito">Cuenta creada. Ahora inicia sesión.</string>
+    <string name="login_crear_cuenta">¿No tienes cuenta? Regístrate</string>
+
+
     <!-- Main / Tabs -->
     <string name="app_toolbar_titulo">ReservasStyle</string>
     <string name="accion_cerrar_sesion">Cerrar sesión</string>
@@ -46,4 +57,6 @@
 
     <!-- Genérico de estado -->
     <string name="accion_reintentar">Reintentar</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>

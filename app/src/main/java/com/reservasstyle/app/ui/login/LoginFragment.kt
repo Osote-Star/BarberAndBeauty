@@ -37,6 +37,10 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
 
         buttonLogin.setOnClickListener { viewModel.login() }
 
+        view.findViewById<android.widget.TextView>(R.id.textCrearCuenta).setOnClickListener {
+            findNavController().navigate(R.id.registerFragment)
+        }
+
         editEmail.doAfterTextChangedCompat { viewModel.onEmailChange(it) }
         editPassword.doAfterTextChangedCompat { viewModel.onPasswordChange(it) }
 
