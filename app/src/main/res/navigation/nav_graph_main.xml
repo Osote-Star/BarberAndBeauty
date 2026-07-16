@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph_main"
     app:startDestination="@id/homeFragment">
 
@@ -25,6 +26,31 @@
         android:name="com.reservasstyle.app.ui.reservar.ReservarCitaFragment"
         android:label="Reservar Cita" />
 
+        android:label="@string/tab_citas">
+
+        <!-- conecta Citas con Pagos -->
+        <action
+            android:id="@+id/action_citasFragment_to_pagoFragment"
+            app:destination="@id/pagoFragment"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/pagoFragment"
+        android:name="com.reservasstyle.app.ui.pago.PagoFragment"
+        android:label="Pagos"
+        tools:layout="@layout/fragment_pago">
+
+        <!-- Estos argumentos preparan al fragmento para recibir datos -->
+        <argument
+            android:name="nombreServicio"
+            app:argType="string" />
+
+        <argument
+            android:name="montoTotal"
+            app:argType="string" />
+    </fragment>
 
     <fragment
         android:id="@+id/serviciosFragment"
