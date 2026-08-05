@@ -1,24 +1,64 @@
 <?xml version="1.0" encoding="utf-8"?>
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.github.com/tools"
     android:id="@+id/nav_graph_main"
     app:startDestination="@id/homeFragment">
 
+    <!-- 1. HOME -->
     <fragment
         android:id="@+id/homeFragment"
         android:name="com.reservasstyle.app.ui.home.HomeFragment"
         android:label="@string/tab_inicio" />
 
+    <!-- 2. CITAS -->
     <fragment
         android:id="@+id/citasFragment"
         android:name="com.reservasstyle.app.ui.citas.CitasFragment"
-        android:label="@string/tab_citas" />
+        android:label="@string/tab_citas">
 
+        <!-- Acción para ir a Reservar -->
+        <action
+            android:id="@+id/action_citas_to_reservar"
+            app:destination="@id/reservarCitaFragment"/>
+
+        <!-- Acción para ir a Pagos (Movida aquí adentro que es su sitio) -->
+        <action
+            android:id="@+id/action_citasFragment_to_pagoFragment"
+            app:destination="@id/pagoFragment"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim" />
+    </fragment>
+
+    <!-- 3. RESERVAR CITA -->
+    <fragment
+        android:id="@+id/reservarCitaFragment"
+        android:name="com.reservasstyle.app.ui.reservar.ReservarCitaFragment"
+        android:label="Reservar Cita" />
+
+    <!-- 4. PAGO -->
+    <fragment
+        android:id="@+id/pagoFragment"
+        android:name="com.reservasstyle.app.ui.pago.PagoFragment"
+        android:label="Pagos"
+        tools:layout="@layout/fragment_pago">
+
+        <argument
+            android:name="nombreServicio"
+            app:argType="string" />
+
+        <argument
+            android:name="montoTotal"
+            app:argType="string" />
+    </fragment>
+
+    <!-- 5. SERVICIOS -->
     <fragment
         android:id="@+id/serviciosFragment"
         android:name="com.reservasstyle.app.ui.servicios.ServiciosFragment"
         android:label="@string/tab_servicios" />
 
+    <!-- 6. USUARIOS -->
     <fragment
         android:id="@+id/usuariosFragment"
         android:name="com.reservasstyle.app.ui.usuarios.UsuariosFragment"
