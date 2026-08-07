@@ -50,3 +50,20 @@ Thumbs.db
 # ===== Archivos temporales de este proyecto =====
 DEPENDENCIAS_A_AGREGAR.txt.bak
 *.tmp
+# Gradle
+.gradle/
+
+# Android Studio
+.idea/
+*.iml
+local.properties
+
+# Archivos de compilación
+build/
+**/build/
+
+# Logs
+*.log
+
+# Captures
+captures/

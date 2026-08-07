@@ -16,16 +16,15 @@ import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.reservasstyle.app.MainActivity
 import com.reservasstyle.app.R
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.reservasstyle.app.data.remote.dto.ServicioDetalleResponse
+import com.reservasstyle.app.ui.categorias.CategoriaAdapter
 import com.reservasstyle.app.ui.common.GenericViewModelFactory
+import com.reservasstyle.app.ui.common.UiState
 import com.reservasstyle.app.ui.common.renderUiState
 import kotlinx.coroutines.launch
 
-/**
- * Catálogo de servicios cargado desde la API real (GET /api/Servicios/detalle)
- * vía ServiciosViewModel. Reemplaza a ServiciosScreen.kt (Compose
- * LazyVerticalGrid) con RecyclerView + GridLayoutManager(2) + XML.
- */
+
 class ServiciosFragment : Fragment(R.layout.fragment_servicios) {
 
     private val viewModel: ServiciosViewModel by viewModels {
@@ -33,81 +32,84 @@ class ServiciosFragment : Fragment(R.layout.fragment_servicios) {
         GenericViewModelFactory { ServiciosViewModel(container.servicioRepository) }
     }
 
-    private val adapter = ServicioAdapter()
+    private lateinit var rvCategorias: RecyclerView
+    private lateinit var rvServicios: RecyclerView
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val recycler = view.findViewById<RecyclerView>(R.id.recyclerServicios)
-        recycler.layoutManager = GridLayoutManager(requireContext(), 2)
-        recycler.adapter = adapter
+        android.util.Log.d("SERVICIOS", "Fragment cargado")
 
-        val textVacio = view.findViewById<TextView>(R.id.textVacio)
-        val progressBar = view.findViewById<ProgressBar>(R.id.progressBar)
-        val layoutError = view.findViewById<View>(R.id.layoutError)
-        val textError = view.findViewById<TextView>(R.id.textError)
-        val buttonReintentar = view.findViewById<Button>(R.id.buttonReintentar)
+        // RecyclerViews
+        rvCategorias = view.findViewById(R.id.rvCategorias)
+        rvServicios = view.findViewById(R.id.rvServicios)
+
+        // CATEGORÍAS
+
+        rvCategorias.layoutManager =
+            LinearLayoutManager(
+                requireContext(),
+                LinearLayoutManager.HORIZONTAL,
+                false
+            )
+
+        rvCategorias.addItemDecoration(
+            object : RecyclerView.ItemDecoration() {
+                override fun getItemOffsets(
+                    outRect: android.graphics.Rect,
+                    view: View,
+                    parent: RecyclerView,
+                    state: RecyclerView.State
+                ) {
+                    outRect.right = 12
+                }
+            }
+        )
+
+        rvCategorias.setHasFixedSize(true)
+
+        val categorias = listOf(
+            "Corte Hombre",
+            "Corte Mujer",
+            "Barbería",
+            "Spa",
+            "Manicure"
+        )
+
+        rvCategorias.adapter = CategoriaAdapter(categorias)
+
+        // SERVICIOS
+
+        rvServicios.layoutManager = GridLayoutManager(requireContext(), 2)
+        rvServicios.setHasFixedSize(true)
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+
                 viewModel.state.collect { state ->
-                    renderUiState(
-                        state = state,
-                        progressBar = progressBar,
-                        errorContainer = layoutError,
-                        errorText = textError,
-                        retryButton = buttonReintentar,
-                        onRetry = viewModel::cargarServicios,
-                        contentViews = listOf(recycler, textVacio)
-                    ) { servicios ->
-                        if (servicios.isEmpty()) {
-                            textVacio.visibility = View.VISIBLE
-                            recycler.visibility = View.GONE
-                        } else {
-                            textVacio.visibility = View.GONE
-                            recycler.visibility = View.VISIBLE
-                            adapter.submitList(servicios)
+
+                    when (state) {
+
+                        is UiState.Loading -> {
+                            // Aquí puedes mostrar un ProgressBar si tienes uno
+                        }
+
+                        is UiState.Success -> {
+
+                            android.util.Log.d(
+                                "SERVICIOS",
+                                "Cantidad de servicios: ${state.data.size}"
+                            )
+
+                            rvServicios.adapter = ServicioAdapter(state.data)
+                        }
+
+                        is UiState.Error -> {
+                            android.util.Log.e("SERVICIOS", state.message)
                         }
                     }
                 }
             }
         }
     }
-}
-
-private class ServicioAdapter : RecyclerView.Adapter<ServicioAdapter.ServicioViewHolder>() {
-
-    private var items: List<ServicioDetalleResponse> = emptyList()
-
-    fun submitList(newItems: List<ServicioDetalleResponse>) {
-        items = newItems
-        notifyDataSetChanged()
-    }
-
-    class ServicioViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val nombre: TextView = view.findViewById(R.id.textNombre)
-        val sucursal: TextView = view.findViewById(R.id.textSucursal)
-        val precio: TextView = view.findViewById(R.id.textPrecio)
-        val horario: TextView = view.findViewById(R.id.textHorario)
-    }
-
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ServicioViewHolder {
-        val view = LayoutInflater.from(parent.context).inflate(R.layout.item_servicio, parent, false)
-        return ServicioViewHolder(view)
-    }
-
-    override fun onBindViewHolder(holder: ServicioViewHolder, position: Int) {
-        val servicio = items[position]
-        val context = holder.itemView.context
-        holder.nombre.text = servicio.nombreServicio
-        holder.sucursal.text = servicio.sucursal
-        holder.precio.text = context.getString(R.string.servicio_precio_formato, servicio.precio.toString())
-        holder.horario.text = context.getString(
-            R.string.servicio_horario_formato,
-            servicio.horaApertura,
-            servicio.horaCierre
-        )
-    }
-
-    override fun getItemCount(): Int = items.size
 }

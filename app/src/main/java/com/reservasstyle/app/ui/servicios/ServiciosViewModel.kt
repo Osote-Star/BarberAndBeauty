@@ -11,10 +11,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-/**
- * Ya carga el catálogo real de servicios (con sucursal, horario y precio)
- * desde la API. Falta implementar a futuro: crear/editar servicio.
- */
 class ServiciosViewModel(
     private val servicioRepository: ServicioRepository
 ) : ViewModel() {
