@@ -9,4 +9,48 @@
     <color name="barberia_error">#B3261E</color>
     <color name="barberia_text_primary">#1B1B1B</color>
     <color name="barberia_text_secondary">#6F6F6F</color>
+
+    <!-- Colores principales -->
+    <color name="black">#121212</color>
+    <color name="white">#FFFFFF</color>
+
+    <!-- Fondo -->
+    <color name="background">#121212</color>
+
+    <!-- Tarjetas -->
+    <color name="card">#1E1E1E</color>
+    <color name="card_light">#2A2A2A</color>
+
+    <!-- Dorado principal -->
+    <color name="gold">#F4C95D</color>
+
+    <!-- Grises -->
+    <color name="gray">#9E9E9E</color>
+    <color name="gray_light">#D6D6D6</color>
+    <color name="gray_dark">#616161</color>
+
+    <!-- Texto -->
+    <color name="textPrimary">#FFFFFF</color>
+    <color name="textSecondary">#BDBDBD</color>
+
+    <!-- Botones -->
+    <color name="button">#F4C95D</color>
+    <color name="buttonText">#121212</color>
+
+    <!-- Precio -->
+    <color name="price">#F4C95D</color>
+
+    <!-- Estrellas -->
+    <color name="star">#FFC107</color>
+
+    <!-- Barra inferior -->
+    <color name="bottomBar">#1C1C1C</color>
+
+    <!-- Navegación -->
+    <color name="selected">#F4C95D</color>
+    <color name="unselected">#8A8A8A</color>
+
+    <!-- Transparencias -->
+    <color name="transparent">#00000000</color>
+
 </resources>

@@ -1,0 +1,24 @@
+<navigation
+xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:app="http://schemas.android.com/apk/res-auto"
+xmlns:tools="http://schemas.android.com/tools"
+android:id="@+id/nav_graph_root"
+app:startDestination="@id/loginFragment" >
+
+<!--
+         El startDestination real (login o main) se decide en tiempo de
+         ejecución en MainActivity según SessionManager.isLoggedIn(),
+         igual que hacía AppNavGraph.kt con Compose Navigation.
+-->
+
+<fragment
+    android:id="@+id/loginFragment"
+    android:name="com.reservasstyle.app.ui.login.LoginFragment"
+    android:label="Login"
+    tools:layout="@layout/fragment_login" />
+<fragment
+    android:id="@+id/mainContainerFragment"
+    android:name="com.reservasstyle.app.ui.main.MainContainerFragment"
+    android:label="Main"
+    tools:layout="@layout/fragment_main_container" />
+</navigation>

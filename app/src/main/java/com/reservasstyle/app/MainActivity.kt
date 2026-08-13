@@ -3,7 +3,10 @@ package com.reservasstyle.app
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.fragment.NavHostFragment
+import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.reservasstyle.app.di.AppContainer
+import com.reservasstyle.app.ui.servicios.ServiciosFragment
+import androidx.navigation.ui.setupWithNavController
 
 /**
  * Activity única (Single-Activity + Navigation Component con layouts XML).
@@ -32,5 +35,6 @@ class MainActivity : AppCompatActivity() {
             if (container.sessionManager.isLoggedIn()) R.id.mainContainerFragment else R.id.loginFragment
         )
         navController.graph = navGraph
+
     }
 }

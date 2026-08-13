@@ -1,27 +1,38 @@
 <resources>
-    <!-- Tema Material Components clásico (Views + layouts XML). Ya no depende
-         de Compose: colores, formas y tipografía se definen aquí y en
-         colors.xml / styles adicionales.
 
-         Se usa el parent ".Light" (no ".DayNight") a propósito: con DayNight,
-         si el celular está en modo oscuro del sistema, Material cambia
-         colorOnSurface/texto a blanco automáticamente, pero nuestro fondo y
-         cajas de texto siguen siendo claros (fijos), y el resultado era
-         texto blanco sobre fondo blanco (ilegible) en los inputs del login.
-         Fijando el tema en claro, los colores de texto quedan consistentes
-         sin importar el modo del sistema. -->
     <style name="Theme.ReservasStyle" parent="Theme.MaterialComponents.Light.NoActionBar">
-        <item name="colorPrimary">@color/barberia_primary</item>
-        <item name="colorPrimaryDark">@color/barberia_primary_dark</item>
-        <item name="colorAccent">@color/barberia_accent</item>
-        <item name="colorOnPrimary">@color/barberia_on_primary</item>
-        <item name="colorSurface">@color/barberia_surface</item>
-        <item name="colorOnSurface">@color/barberia_text_primary</item>
-        <item name="android:textColorPrimary">@color/barberia_text_primary</item>
-        <item name="android:textColorSecondary">@color/barberia_text_secondary</item>
-        <item name="android:windowBackground">@color/barberia_background</item>
-        <item name="android:windowLightStatusBar">true</item>
+
+        <!-- Colores principales -->
+        <item name="colorPrimary">@color/gold</item>
+        <item name="colorPrimaryDark">@color/background</item>
+        <item name="colorAccent">@color/gold</item>
+
+        <!-- Texto sobre botones -->
+        <item name="colorOnPrimary">@color/buttonText</item>
+
+        <!-- Fondo de tarjetas -->
+        <item name="colorSurface">@color/card</item>
+        <item name="colorOnSurface">@color/textPrimary</item>
+
+        <!-- Texto -->
+        <item name="android:textColorPrimary">@color/textPrimary</item>
+        <item name="android:textColorSecondary">@color/textSecondary</item>
+
+        <!-- Fondo de la aplicación -->
+        <item name="android:windowBackground">@color/background</item>
+
+        <!-- Barra de estado -->
+        <item name="android:statusBarColor">@color/background</item>
+
+        <!-- Iconos blancos en la barra de estado -->
+        <item name="android:windowLightStatusBar">false</item>
+
     </style>
 
     <style name="ThemeOverlay.ReservasStyle.Toolbar" parent="ThemeOverlay.MaterialComponents.Dark.ActionBar" />
+    <!-- Base application theme. -->
+    <style name="Base.Theme.ReservasStyle" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your light theme here. -->
+        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    </style>
 </resources>

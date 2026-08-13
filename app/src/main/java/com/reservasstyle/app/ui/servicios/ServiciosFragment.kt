@@ -1,31 +1,26 @@
 package com.reservasstyle.app.ui.servicios
 
 import android.os.Bundle
-import android.view.LayoutInflater
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.View
-import android.view.ViewGroup
-import android.widget.Button
-import android.widget.ProgressBar
-import android.widget.TextView
+import android.widget.EditText
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.reservasstyle.app.MainActivity
 import com.reservasstyle.app.R
 import com.reservasstyle.app.data.remote.dto.ServicioDetalleResponse
+import com.reservasstyle.app.ui.categorias.CategoriaAdapter
 import com.reservasstyle.app.ui.common.GenericViewModelFactory
-import com.reservasstyle.app.ui.common.renderUiState
+import com.reservasstyle.app.ui.common.UiState
 import kotlinx.coroutines.launch
 
-/**
- * Catálogo de servicios cargado desde la API real (GET /api/Servicios/detalle)
- * vía ServiciosViewModel. Reemplaza a ServiciosScreen.kt (Compose
- * LazyVerticalGrid) con RecyclerView + GridLayoutManager(2) + XML.
- */
 class ServiciosFragment : Fragment(R.layout.fragment_servicios) {
 
     private val viewModel: ServiciosViewModel by viewModels {
@@ -33,81 +28,114 @@ class ServiciosFragment : Fragment(R.layout.fragment_servicios) {
         GenericViewModelFactory { ServiciosViewModel(container.servicioRepository) }
     }
 
-    private val adapter = ServicioAdapter()
+    private lateinit var rvCategorias: RecyclerView
+    private lateinit var rvServicios: RecyclerView
+    private lateinit var edtBuscar: EditText
+
+    // Variables de estado para los filtros
+    private var listaOriginal: List<ServicioDetalleResponse> = emptyList()
+    private var categoriaActual: String = ""
+    private var textoBusquedaActual: String = ""
+    private var servicioAdapter: ServicioAdapter? = null
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val recycler = view.findViewById<RecyclerView>(R.id.recyclerServicios)
-        recycler.layoutManager = GridLayoutManager(requireContext(), 2)
-        recycler.adapter = adapter
+        rvCategorias = view.findViewById(R.id.rvCategorias)
+        rvServicios = view.findViewById(R.id.rvServicios)
+        edtBuscar = view.findViewById(R.id.edtBuscar)
 
-        val textVacio = view.findViewById<TextView>(R.id.textVacio)
-        val progressBar = view.findViewById<ProgressBar>(R.id.progressBar)
-        val layoutError = view.findViewById<View>(R.id.layoutError)
-        val textError = view.findViewById<TextView>(R.id.textError)
-        val buttonReintentar = view.findViewById<Button>(R.id.buttonReintentar)
+        configurarBuscador()
+        configurarCategorias()
+        configurarServicios()
+        observarViewModel()
+    }
 
+    private fun configurarBuscador() {
+        edtBuscar.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                textoBusquedaActual = s.toString()
+                aplicarFiltros()
+            }
+            override fun afterTextChanged(s: Editable?) {}
+        })
+    }
+
+    private fun configurarCategorias() {
+        rvCategorias.layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
+        rvCategorias.addItemDecoration(object : RecyclerView.ItemDecoration() {
+            override fun getItemOffsets(outRect: android.graphics.Rect, view: View, parent: RecyclerView, state: RecyclerView.State) {
+                outRect.right = 12
+            }
+        })
+        rvCategorias.setHasFixedSize(true)
+
+        val categorias = listOf("Corte Hombre", "Corte Mujer", "Barbería", "Spa", "Manicure")
+
+        // Pasamos una función lambda al CategoriaAdapter para detectar clics
+        rvCategorias.adapter = CategoriaAdapter(categorias) { categoriaSeleccionada ->
+            // Si el usuario toca la misma categoría, la deseleccionamos
+            categoriaActual = if (categoriaActual == categoriaSeleccionada) "" else categoriaSeleccionada
+            aplicarFiltros()
+        }
+    }
+
+    private fun configurarServicios() {
+        rvServicios.layoutManager = GridLayoutManager(requireContext(), 2)
+        rvServicios.setHasFixedSize(true)
+    }
+
+    private fun observarViewModel() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.state.collect { state ->
-                    renderUiState(
-                        state = state,
-                        progressBar = progressBar,
-                        errorContainer = layoutError,
-                        errorText = textError,
-                        retryButton = buttonReintentar,
-                        onRetry = viewModel::cargarServicios,
-                        contentViews = listOf(recycler, textVacio)
-                    ) { servicios ->
-                        if (servicios.isEmpty()) {
-                            textVacio.visibility = View.VISIBLE
-                            recycler.visibility = View.GONE
-                        } else {
-                            textVacio.visibility = View.GONE
-                            recycler.visibility = View.VISIBLE
-                            adapter.submitList(servicios)
+                    when (state) {
+                        is UiState.Loading -> {
+                            // Mostrar loader
+                        }
+                        is UiState.Success -> {
+                            // Guardamos la lista original que viene de la API
+                            listaOriginal = state.data
+
+                            // Inicializamos el adapter si aún no existe
+                            if (servicioAdapter == null) {
+                                servicioAdapter = ServicioAdapter(listaOriginal)
+                                rvServicios.adapter = servicioAdapter
+                            }
+
+                            // Aplicamos filtros por si la API respondió después de que el usuario escribió algo
+                            aplicarFiltros()
+                        }
+                        is UiState.Error -> {
+                            android.util.Log.e("SERVICIOS", state.message)
                         }
                     }
                 }
             }
         }
     }
-}
 
-private class ServicioAdapter : RecyclerView.Adapter<ServicioAdapter.ServicioViewHolder>() {
+    private fun aplicarFiltros() {
+        var listaFiltrada = listaOriginal
 
-    private var items: List<ServicioDetalleResponse> = emptyList()
+        // 1. Filtrar por categoría
+        if (categoriaActual.isNotEmpty()) {
+            listaFiltrada = listaFiltrada.filter { servicio ->
+                // Como ServicioDetalleResponse no tiene campo 'categoria', buscamos coincidencia en el nombre.
+                // Si en el futuro agregas un campo 'categoria' a tu DTO, cámbialo a: servicio.categoria == categoriaActual
+                servicio.nombreServicio.contains(categoriaActual, ignoreCase = true)
+            }
+        }
 
-    fun submitList(newItems: List<ServicioDetalleResponse>) {
-        items = newItems
-        notifyDataSetChanged()
+        // 2. Filtrar por texto del buscador
+        if (textoBusquedaActual.isNotEmpty()) {
+            listaFiltrada = listaFiltrada.filter { servicio ->
+                servicio.nombreServicio.contains(textoBusquedaActual, ignoreCase = true)
+            }
+        }
+
+        // 3. Enviar lista filtrada al Adapter
+        servicioAdapter?.updateData(listaFiltrada)
     }
-
-    class ServicioViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val nombre: TextView = view.findViewById(R.id.textNombre)
-        val sucursal: TextView = view.findViewById(R.id.textSucursal)
-        val precio: TextView = view.findViewById(R.id.textPrecio)
-        val horario: TextView = view.findViewById(R.id.textHorario)
-    }
-
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ServicioViewHolder {
-        val view = LayoutInflater.from(parent.context).inflate(R.layout.item_servicio, parent, false)
-        return ServicioViewHolder(view)
-    }
-
-    override fun onBindViewHolder(holder: ServicioViewHolder, position: Int) {
-        val servicio = items[position]
-        val context = holder.itemView.context
-        holder.nombre.text = servicio.nombreServicio
-        holder.sucursal.text = servicio.sucursal
-        holder.precio.text = context.getString(R.string.servicio_precio_formato, servicio.precio.toString())
-        holder.horario.text = context.getString(
-            R.string.servicio_horario_formato,
-            servicio.horaApertura,
-            servicio.horaCierre
-        )
-    }
-
-    override fun getItemCount(): Int = items.size
 }

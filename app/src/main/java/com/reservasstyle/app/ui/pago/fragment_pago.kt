@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import com.reservasstyle.app.databinding.FragmentPagoBinding
 
 class PagoFragment : Fragment() {
@@ -15,7 +16,6 @@ class PagoFragment : Fragment() {
     private var _binding: FragmentPagoBinding? = null
     private val binding get() = _binding!!
 
-    // 1. Creamos un diccionario (Map) que relaciona el servicio con su precio
     private val catalogoPrecios = mapOf(
         "Cita: Corte Clásico" to "250.00",
         "Servicio: Tinte/Decoloración" to "850.00",
@@ -35,7 +35,12 @@ class PagoFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // 2. Extraemos solo los nombres de los servicios para mostrarlos en la lista
+        // ---Configurar la flecha de la Toolbar para regresar ---
+        binding.topAppBar.setNavigationOnClickListener {
+            findNavController().navigateUp()
+        }
+        // ------------------------------------------------------------------
+
         val nombresServicios = catalogoPrecios.keys.toTypedArray()
 
         val adapter = ArrayAdapter(
@@ -45,20 +50,12 @@ class PagoFragment : Fragment() {
         )
         binding.autoCompleteTipoPago.setAdapter(adapter)
 
-        // 3. Detectar cuando se selecciona una opción
         binding.autoCompleteTipoPago.setOnItemClickListener { parent, _, position, _ ->
-            // Obtener el nombre del servicio que el usuario acaba de tocar
             val servicioSeleccionado = parent.getItemAtPosition(position) as String
-
-            // Buscar el precio correspondiente en nuestro diccionario
             val precioAutomatico = catalogoPrecios[servicioSeleccionado]
-
-            // Autocompletar el campo del monto
             binding.etMontoPago.setText(precioAutomatico)
         }
 
-
-        // 4. Configurar la acción del botón de Cobro
         binding.btnRegistrarPago.setOnClickListener {
             val concepto = binding.autoCompleteTipoPago.text.toString()
             val montoStr = binding.etMontoPago.text.toString()
@@ -76,7 +73,6 @@ class PagoFragment : Fragment() {
                 val mensaje = "Cobro de $$montoStr procesado en $metodoPago"
                 Toast.makeText(requireContext(), mensaje, Toast.LENGTH_LONG).show()
 
-                // Limpiar campos
                 binding.autoCompleteTipoPago.text.clear()
                 binding.etMontoPago.text?.clear()
                 binding.chipEfectivo.isChecked = true

@@ -1,0 +1,174 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.reservasstyle.app"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+7-->INJECTED
+8        android:minSdkVersion="24"
+8-->INJECTED
+9        android:targetSdkVersion="36" />
+9-->INJECTED
+10    <!-- Necesario para consumir la API -->
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->C:\Users\HP\AndroidStudioProjects\BarberAndBeauty\app\src\main\AndroidManifest.xml:4:5-67
+11-->C:\Users\HP\AndroidStudioProjects\BarberAndBeauty\app\src\main\AndroidManifest.xml:4:22-64
+12
+13    <permission
+13-->[androidx.core:core:1.15.0] C:\Users\HP\.gradle\caches\9.4.1\transforms\25ee1b7afad107a87b77eea141acc9ea\transformed\core-1.15.0\AndroidManifest.xml:22:5-24:47
+14        android:name="com.reservasstyle.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+14-->[androidx.core:core:1.15.0] C:\Users\HP\.gradle\caches\9.4.1\transforms\25ee1b7afad107a87b77eea141acc9ea\transformed\core-1.15.0\AndroidManifest.xml:23:9-81
+15        android:protectionLevel="signature" />
+15-->[androidx.core:core:1.15.0] C:\Users\HP\.gradle\caches\9.4.1\transforms\25ee1b7afad107a87b77eea141acc9ea\transformed\core-1.15.0\AndroidManifest.xml:24:9-44
+16
+17    <uses-permission android:name="com.reservasstyle.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+17-->[androidx.core:core:1.15.0] C:\Users\HP\.gradle\caches\9.4.1\transforms\25ee1b7afad107a87b77eea141acc9ea\transformed\core-1.15.0\AndroidManifest.xml:26:5-97
+17-->[androidx.core:core:1.15.0] C:\Users\HP\.gradle\caches\9.4.1\transforms\25ee1b7afad107a87b77eea141acc9ea\transformed\core-1.15.0\AndroidManifest.xml:26:22-94
+18
+19    <application
+19-->C:\Users\HP\AndroidStudioProjects\BarberAndBeauty\app\src\main\AndroidManifest.xml:6:5-38:19
+20        android:name="com.reservasstyle.app.BarberiaApplication"
+20-->C:\Users\HP\AndroidStudioProjects\BarberAndBeauty\app\src\main\AndroidManifest.xml:7:9-44
+21        android:allowBackup="true"
+21-->C:\Users\HP\AndroidStudioProjects\BarberAndBeauty\app\src\main\AndroidManifest.xml:8:9-35
+22        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+22-->[androidx.core:core:1.15.0] C:\Users\HP\.gradle\caches\9.4.1\transforms\25ee1b7afad107a87b77eea141acc9ea\transformed\core-1.15.0\AndroidManifest.xml:28:18-86
+23        android:debuggable="true"
+24        android:extractNativeLibs="false"
+24-->INJECTED
+25        android:icon="@drawable/ic_launcher"
+25-->C:\Users\HP\AndroidStudioProjects\BarberAndBeauty\app\src\main\AndroidManifest.xml:9:9-45
+26        android:label="Barber&amp;Beauty"
+26-->C:\Users\HP\AndroidStudioProjects\BarberAndBeauty\app\src\main\AndroidManifest.xml:10:9-42
+27        android:networkSecurityConfig="@xml/network_security_config"
+27-->C:\Users\HP\AndroidStudioProjects\BarberAndBeauty\app\src\main\AndroidManifest.xml:11:9-69
+28        android:roundIcon="@drawable/ic_launcher"
+28-->C:\Users\HP\AndroidStudioProjects\BarberAndBeauty\app\src\main\AndroidManifest.xml:12:9-50
+29        android:supportsRtl="true"
+29-->C:\Users\HP\AndroidStudioProjects\BarberAndBeauty\app\src\main\AndroidManifest.xml:13:9-35
+30        android:testOnly="true"
+31        android:theme="@style/Theme.ReservasStyle"
+31-->C:\Users\HP\AndroidStudioProjects\BarberAndBeauty\app\src\main\AndroidManifest.xml:14:9-51
+32        android:usesCleartextTraffic="true" >
+32-->C:\Users\HP\AndroidStudioProjects\BarberAndBeauty\app\src\main\AndroidManifest.xml:15:9-44
+33        <activity
+33-->C:\Users\HP\AndroidStudioProjects\BarberAndBeauty\app\src\main\AndroidManifest.xml:16:9-19:58
+34            android:name="com.reservasstyle.app.ui.promociones.PromocionesFragment"
+34-->C:\Users\HP\AndroidStudioProjects\BarberAndBeauty\app\src\main\AndroidManifest.xml:17:13-63
+35            android:exported="false"
+35-->C:\Users\HP\AndroidStudioProjects\BarberAndBeauty\app\src\main\AndroidManifest.xml:18:13-37
+36            android:theme="@style/Theme.ReservasStyle" />
+36-->C:\Users\HP\AndroidStudioProjects\BarberAndBeauty\app\src\main\AndroidManifest.xml:19:13-55
+37        <activity
+37-->C:\Users\HP\AndroidStudioProjects\BarberAndBeauty\app\src\main\AndroidManifest.xml:20:9-22:40
+38            android:name="com.reservasstyle.app.ui.menu.menu_servicios"
+38-->C:\Users\HP\AndroidStudioProjects\BarberAndBeauty\app\src\main\AndroidManifest.xml:21:13-51
+39            android:exported="false" />
+39-->C:\Users\HP\AndroidStudioProjects\BarberAndBeauty\app\src\main\AndroidManifest.xml:22:13-37
+40        <!--
+41            usesCleartextTraffic + network_security_config: permiten HTTP (no HTTPS)
+42            SOLO para desarrollo local (10.0.2.2). Si despliegas la API con HTTPS
+43            (ej. Render), puedes quitar estas dos líneas.
+44        -->
+45        <activity
+45-->C:\Users\HP\AndroidStudioProjects\BarberAndBeauty\app\src\main\AndroidManifest.xml:28:9-37:20
+46            android:name="com.reservasstyle.app.MainActivity"
+46-->C:\Users\HP\AndroidStudioProjects\BarberAndBeauty\app\src\main\AndroidManifest.xml:29:13-41
+47            android:exported="true"
+47-->C:\Users\HP\AndroidStudioProjects\BarberAndBeauty\app\src\main\AndroidManifest.xml:30:13-36
+48            android:theme="@style/Theme.ReservasStyle" >
+48-->C:\Users\HP\AndroidStudioProjects\BarberAndBeauty\app\src\main\AndroidManifest.xml:31:13-55
+49            <intent-filter>
+49-->C:\Users\HP\AndroidStudioProjects\BarberAndBeauty\app\src\main\AndroidManifest.xml:32:13-36:29
+50                <action android:name="android.intent.action.MAIN" />
+50-->C:\Users\HP\AndroidStudioProjects\BarberAndBeauty\app\src\main\AndroidManifest.xml:33:17-69
+50-->C:\Users\HP\AndroidStudioProjects\BarberAndBeauty\app\src\main\AndroidManifest.xml:33:25-66
+51
+52                <category android:name="android.intent.category.LAUNCHER" />
+52-->C:\Users\HP\AndroidStudioProjects\BarberAndBeauty\app\src\main\AndroidManifest.xml:35:17-77
+52-->C:\Users\HP\AndroidStudioProjects\BarberAndBeauty\app\src\main\AndroidManifest.xml:35:27-74
+53            </intent-filter>
+54        </activity>
+55
+56        <provider
+56-->[androidx.emoji2:emoji2:1.3.0] C:\Users\HP\.gradle\caches\9.4.1\transforms\de810f004d3bf64fca52e50837eb5630\transformed\emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
+57            android:name="androidx.startup.InitializationProvider"
+57-->[androidx.emoji2:emoji2:1.3.0] C:\Users\HP\.gradle\caches\9.4.1\transforms\de810f004d3bf64fca52e50837eb5630\transformed\emoji2-1.3.0\AndroidManifest.xml:25:13-67
+58            android:authorities="com.reservasstyle.app.androidx-startup"
+58-->[androidx.emoji2:emoji2:1.3.0] C:\Users\HP\.gradle\caches\9.4.1\transforms\de810f004d3bf64fca52e50837eb5630\transformed\emoji2-1.3.0\AndroidManifest.xml:26:13-68
+59            android:exported="false" >
+59-->[androidx.emoji2:emoji2:1.3.0] C:\Users\HP\.gradle\caches\9.4.1\transforms\de810f004d3bf64fca52e50837eb5630\transformed\emoji2-1.3.0\AndroidManifest.xml:27:13-37
+60            <meta-data
+60-->[androidx.emoji2:emoji2:1.3.0] C:\Users\HP\.gradle\caches\9.4.1\transforms\de810f004d3bf64fca52e50837eb5630\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+61                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+61-->[androidx.emoji2:emoji2:1.3.0] C:\Users\HP\.gradle\caches\9.4.1\transforms\de810f004d3bf64fca52e50837eb5630\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
+62                android:value="androidx.startup" />
+62-->[androidx.emoji2:emoji2:1.3.0] C:\Users\HP\.gradle\caches\9.4.1\transforms\de810f004d3bf64fca52e50837eb5630\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
+63            <meta-data
+63-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\HP\.gradle\caches\9.4.1\transforms\eebfd4f2c55982875638587b33745cd4\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:29:13-31:52
+64                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+64-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\HP\.gradle\caches\9.4.1\transforms\eebfd4f2c55982875638587b33745cd4\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:30:17-78
+65                android:value="androidx.startup" />
+65-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\HP\.gradle\caches\9.4.1\transforms\eebfd4f2c55982875638587b33745cd4\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:31:17-49
+66            <meta-data
+66-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\HP\.gradle\caches\9.4.1\transforms\6030e754db291f11b6a29bcf0aa0858e\transformed\profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
+67                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+67-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\HP\.gradle\caches\9.4.1\transforms\6030e754db291f11b6a29bcf0aa0858e\transformed\profileinstaller-1.3.1\AndroidManifest.xml:30:17-85
+68                android:value="androidx.startup" />
+68-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\HP\.gradle\caches\9.4.1\transforms\6030e754db291f11b6a29bcf0aa0858e\transformed\profileinstaller-1.3.1\AndroidManifest.xml:31:17-49
+69        </provider>
+70
+71        <uses-library
+71-->[androidx.window:window:1.0.0] C:\Users\HP\.gradle\caches\9.4.1\transforms\327d63d4a3324f2a380d13ea565ae510\transformed\window-1.0.0\AndroidManifest.xml:25:9-27:40
+72            android:name="androidx.window.extensions"
+72-->[androidx.window:window:1.0.0] C:\Users\HP\.gradle\caches\9.4.1\transforms\327d63d4a3324f2a380d13ea565ae510\transformed\window-1.0.0\AndroidManifest.xml:26:13-54
+73            android:required="false" />
+73-->[androidx.window:window:1.0.0] C:\Users\HP\.gradle\caches\9.4.1\transforms\327d63d4a3324f2a380d13ea565ae510\transformed\window-1.0.0\AndroidManifest.xml:27:13-37
+74        <uses-library
+74-->[androidx.window:window:1.0.0] C:\Users\HP\.gradle\caches\9.4.1\transforms\327d63d4a3324f2a380d13ea565ae510\transformed\window-1.0.0\AndroidManifest.xml:28:9-30:40
+75            android:name="androidx.window.sidecar"
+75-->[androidx.window:window:1.0.0] C:\Users\HP\.gradle\caches\9.4.1\transforms\327d63d4a3324f2a380d13ea565ae510\transformed\window-1.0.0\AndroidManifest.xml:29:13-51
+76            android:required="false" />
+76-->[androidx.window:window:1.0.0] C:\Users\HP\.gradle\caches\9.4.1\transforms\327d63d4a3324f2a380d13ea565ae510\transformed\window-1.0.0\AndroidManifest.xml:30:13-37
+77
+78        <receiver
+78-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\HP\.gradle\caches\9.4.1\transforms\6030e754db291f11b6a29bcf0aa0858e\transformed\profileinstaller-1.3.1\AndroidManifest.xml:34:9-52:20
+79            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+79-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\HP\.gradle\caches\9.4.1\transforms\6030e754db291f11b6a29bcf0aa0858e\transformed\profileinstaller-1.3.1\AndroidManifest.xml:35:13-76
+80            android:directBootAware="false"
+80-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\HP\.gradle\caches\9.4.1\transforms\6030e754db291f11b6a29bcf0aa0858e\transformed\profileinstaller-1.3.1\AndroidManifest.xml:36:13-44
+81            android:enabled="true"
+81-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\HP\.gradle\caches\9.4.1\transforms\6030e754db291f11b6a29bcf0aa0858e\transformed\profileinstaller-1.3.1\AndroidManifest.xml:37:13-35
+82            android:exported="true"
+82-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\HP\.gradle\caches\9.4.1\transforms\6030e754db291f11b6a29bcf0aa0858e\transformed\profileinstaller-1.3.1\AndroidManifest.xml:38:13-36
+83            android:permission="android.permission.DUMP" >
+83-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\HP\.gradle\caches\9.4.1\transforms\6030e754db291f11b6a29bcf0aa0858e\transformed\profileinstaller-1.3.1\AndroidManifest.xml:39:13-57
+84            <intent-filter>
+84-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\HP\.gradle\caches\9.4.1\transforms\6030e754db291f11b6a29bcf0aa0858e\transformed\profileinstaller-1.3.1\AndroidManifest.xml:40:13-42:29
+85                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+85-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\HP\.gradle\caches\9.4.1\transforms\6030e754db291f11b6a29bcf0aa0858e\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:17-91
+85-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\HP\.gradle\caches\9.4.1\transforms\6030e754db291f11b6a29bcf0aa0858e\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:25-88
+86            </intent-filter>
+87            <intent-filter>
+87-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\HP\.gradle\caches\9.4.1\transforms\6030e754db291f11b6a29bcf0aa0858e\transformed\profileinstaller-1.3.1\AndroidManifest.xml:43:13-45:29
+88                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+88-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\HP\.gradle\caches\9.4.1\transforms\6030e754db291f11b6a29bcf0aa0858e\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:17-85
+88-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\HP\.gradle\caches\9.4.1\transforms\6030e754db291f11b6a29bcf0aa0858e\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:25-82
+89            </intent-filter>
+90            <intent-filter>
+90-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\HP\.gradle\caches\9.4.1\transforms\6030e754db291f11b6a29bcf0aa0858e\transformed\profileinstaller-1.3.1\AndroidManifest.xml:46:13-48:29
+91                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+91-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\HP\.gradle\caches\9.4.1\transforms\6030e754db291f11b6a29bcf0aa0858e\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:17-88
+91-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\HP\.gradle\caches\9.4.1\transforms\6030e754db291f11b6a29bcf0aa0858e\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:25-85
+92            </intent-filter>
+93            <intent-filter>
+93-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\HP\.gradle\caches\9.4.1\transforms\6030e754db291f11b6a29bcf0aa0858e\transformed\profileinstaller-1.3.1\AndroidManifest.xml:49:13-51:29
+94                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+94-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\HP\.gradle\caches\9.4.1\transforms\6030e754db291f11b6a29bcf0aa0858e\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:17-95
+94-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\HP\.gradle\caches\9.4.1\transforms\6030e754db291f11b6a29bcf0aa0858e\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:25-92
+95            </intent-filter>
+96        </receiver>
+97    </application>
+98
+99</manifest>

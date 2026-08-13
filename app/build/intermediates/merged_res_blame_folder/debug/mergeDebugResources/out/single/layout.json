@@ -1,0 +1,78 @@
+[
+    {
+        "merged": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-mergeDebugResources-48:\\layout\\fragment_home.xml",
+        "source": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-main-51:\\layout\\fragment_home.xml"
+    },
+    {
+        "merged": "com.reservasstyle.app-mergeDebugResources-48:/layout/item_cita.xml",
+        "source": "com.reservasstyle.app-main-51:/layout/item_cita.xml"
+    },
+    {
+        "merged": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-mergeDebugResources-48:\\layout\\item_chip_horario.xml",
+        "source": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-main-51:\\layout\\item_chip_horario.xml"
+    },
+    {
+        "merged": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-mergeDebugResources-48:\\layout\\fragment_login.xml",
+        "source": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-main-51:\\layout\\fragment_login.xml"
+    },
+    {
+        "merged": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-mergeDebugResources-48:\\layout\\activity_main.xml",
+        "source": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-main-51:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-mergeDebugResources-48:\\layout\\fragment_first.xml",
+        "source": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-main-51:\\layout\\fragment_first.xml"
+    },
+    {
+        "merged": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-mergeDebugResources-48:\\layout\\fragment_pago.xml",
+        "source": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-main-51:\\layout\\fragment_pago.xml"
+    },
+    {
+        "merged": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-mergeDebugResources-48:\\layout\\fragment_reservar_cita.xml",
+        "source": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-main-51:\\layout\\fragment_reservar_cita.xml"
+    },
+    {
+        "merged": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-mergeDebugResources-48:\\layout\\item_servicio.xml",
+        "source": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-main-51:\\layout\\item_servicio.xml"
+    },
+    {
+        "merged": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-mergeDebugResources-48:\\layout\\fragment_main_container.xml",
+        "source": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-main-51:\\layout\\fragment_main_container.xml"
+    },
+    {
+        "merged": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-mergeDebugResources-48:\\layout\\fragment_servicios.xml",
+        "source": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-main-51:\\layout\\fragment_servicios.xml"
+    },
+    {
+        "merged": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-mergeDebugResources-48:\\layout\\item_usuario.xml",
+        "source": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-main-51:\\layout\\item_usuario.xml"
+    },
+    {
+        "merged": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-mergeDebugResources-48:\\layout\\fragment_usuarios.xml",
+        "source": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-main-51:\\layout\\fragment_usuarios.xml"
+    },
+    {
+        "merged": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-mergeDebugResources-48:\\layout\\item_cita.xml",
+        "source": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-main-51:\\layout\\item_cita.xml"
+    },
+    {
+        "merged": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-mergeDebugResources-48:\\layout\\fragment_promociones.xml",
+        "source": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-main-51:\\layout\\fragment_promociones.xml"
+    },
+    {
+        "merged": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-mergeDebugResources-48:\\layout\\fragment_citas.xml",
+        "source": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-main-51:\\layout\\fragment_citas.xml"
+    },
+    {
+        "merged": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-mergeDebugResources-48:\\layout\\item_categoria.xml",
+        "source": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-main-51:\\layout\\item_categoria.xml"
+    },
+    {
+        "merged": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-mergeDebugResources-48:\\layout\\fragment_second.xml",
+        "source": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-main-51:\\layout\\fragment_second.xml"
+    },
+    {
+        "merged": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-mergeDebugResources-48:\\layout\\item_stat.xml",
+        "source": "C:\\Users\\HP\\.gradle\\daemon\\9.4.1\\com.reservasstyle.app-main-51:\\layout\\item_stat.xml"
+    }
+]

@@ -3,13 +3,17 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.github.com/tools"
     android:id="@+id/nav_graph_main"
-    app:startDestination="@id/homeFragment">
+    app:startDestination="@id/serviciosFragment">
 
-    <!-- 1. HOME -->
     <fragment
-        android:id="@+id/homeFragment"
-        android:name="com.reservasstyle.app.ui.home.HomeFragment"
-        android:label="@string/tab_inicio" />
+        android:id="@+id/serviciosFragment"
+        android:name="com.reservasstyle.app.ui.servicios.ServiciosFragment"
+        android:label="@string/tab_servicios" />
+
+    <fragment
+        android:id="@+id/promocionesFragment"
+        android:name="com.reservasstyle.app.ui.promociones.PromocionesFragment"
+        android:label="@string/tab_promociones" />
 
     <!-- 2. CITAS -->
     <fragment
@@ -45,18 +49,13 @@
 
         <argument
             android:name="nombreServicio"
-            app:argType="string" />
-
+            app:argType="string"
+            android:defaultValue="Cita" />
         <argument
             android:name="montoTotal"
-            app:argType="string" />
+            app:argType="string"
+            android:defaultValue="0.0" />
     </fragment>
-
-    <!-- 5. SERVICIOS -->
-    <fragment
-        android:id="@+id/serviciosFragment"
-        android:name="com.reservasstyle.app.ui.servicios.ServiciosFragment"
-        android:label="@string/tab_servicios" />
 
     <!-- 6. USUARIOS -->
     <fragment
