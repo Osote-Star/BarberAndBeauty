@@ -23,9 +23,9 @@ import com.reservasstyle.app.data.remote.dto.CitaResponse
 import com.reservasstyle.app.ui.common.GenericViewModelFactory
 import com.reservasstyle.app.ui.common.renderUiState
 import kotlinx.coroutines.launch
+
 /**
  * Lista de citas cargada desde la API real (GET /api/Cita) vía CitasViewModel.
- * Reemplaza a CitasScreen.kt (Compose LazyColumn) con RecyclerView + XML.
  */
 class CitasFragment : Fragment(R.layout.fragment_citas) {
 
@@ -51,12 +51,14 @@ class CitasFragment : Fragment(R.layout.fragment_citas) {
         val textError = view.findViewById<TextView>(R.id.textError)
         val buttonReintentar = view.findViewById<Button>(R.id.buttonReintentar)
 
-        // (Lo utilizaremos después)
         val fabNuevaCita = view.findViewById<View>(R.id.fabNuevaCita)
-
         fabNuevaCita.setOnClickListener {
-            val navController = androidx.navigation.fragment.NavHostFragment.findNavController(this)
-            navController.navigate(R.id.reservarCitaFragment)
+            findNavController().navigate(R.id.reservarCitaFragment)
+        }
+
+        val btnPagar = view.findViewById<View>(R.id.buttonPagar)
+        btnPagar.setOnClickListener {
+            findNavController().navigate(R.id.action_citasFragment_to_pagoFragment)
         }
 
         viewLifecycleOwner.lifecycleScope.launch {
@@ -75,17 +77,12 @@ class CitasFragment : Fragment(R.layout.fragment_citas) {
                     ) { citas ->
 
                         if (citas.isEmpty()) {
-
                             layoutEmpty.visibility = View.VISIBLE
                             recycler.visibility = View.GONE
-
                         } else {
-
                             layoutEmpty.visibility = View.GONE
                             recycler.visibility = View.VISIBLE
-
                             adapter.submitList(citas)
-
                         }
                     }
                 }
@@ -105,51 +102,32 @@ private class CitaAdapter :
     }
 
     class CitaViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-
-        val cliente: TextView = view.findViewById(R.id.textCliente)
-        val fecha: TextView = view.findViewById(R.id.textFecha)
-        val horario: TextView = view.findViewById(R.id.textHorario)
-        val estado: Chip = view.findViewById(R.id.chipEstado)
-
+        val nombreServicio: TextView = view.findViewById(R.id.textNombreServicio)
+        val barbero: TextView = view.findViewById(R.id.textBarbero)
+        val estado: TextView = view.findViewById(R.id.chipEstado)
+        val fechaHora: TextView = view.findViewById(R.id.textFechaHora)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CitaViewHolder {
-
         val view = LayoutInflater
             .from(parent.context)
             .inflate(R.layout.item_cita, parent, false)
-
         return CitaViewHolder(view)
-
     }
 
     override fun onBindViewHolder(holder: CitaViewHolder, position: Int) {
-
         val cita = items[position]
-        val context = holder.itemView.context
 
-        holder.cliente.text =
-            context.getString(
-                R.string.cita_cliente_formato,
-                cita.idCliente
-            )
+        holder.nombreServicio.text = "Corte de Cabello"
+        holder.barbero.text = "Atiende: Barbero #${cita.idEmpleado}"
 
-        holder.fecha.text =
-            context.getString(
-                R.string.cita_fecha_formato,
-                cita.fecha
-            )
+        // Limpieza de formato para fecha y horas
+        val fechaLimpia = cita.fecha.split("T").first()
+        val hInicio = if (cita.horaInicio.length >= 5) cita.horaInicio.substring(0, 5) else cita.horaInicio
+        val hFin = if (cita.horaFin.length >= 5) cita.horaFin.substring(0, 5) else cita.horaFin
 
-        holder.horario.text =
-            context.getString(
-                R.string.cita_hora_formato,
-                cita.horaInicio,
-                cita.horaFin
-            )
-
-        holder.estado.text =
-            cita.estado ?: context.getString(R.string.cita_sin_estado)
-
+        holder.fechaHora.text = "$fechaLimpia  •  $hInicio - $hFin"
+        holder.estado.text = cita.estado
     }
 
     override fun getItemCount(): Int = items.size

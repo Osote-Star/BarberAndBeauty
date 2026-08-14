@@ -8,7 +8,8 @@ import androidx.recyclerview.widget.RecyclerView
 import com.reservasstyle.app.R
 
 class CategoriaAdapter(
-    private val categorias: List<String>
+    private val categorias: List<String>,
+    private val onCategoriaClick: (String) -> Unit // <-- 1. Agregamos el listener aquí
 ) : RecyclerView.Adapter<CategoriaAdapter.ViewHolder>() {
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
@@ -31,13 +32,16 @@ class CategoriaAdapter(
         holder: ViewHolder,
         position: Int
     ) {
+        val categoria = categorias[position]
+        holder.txtCategoria.text = categoria
 
-        holder.txtCategoria.text = categorias[position]
-
+        // <-- 2. Configuramos el clic para cada categoría
+        holder.itemView.setOnClickListener {
+            onCategoriaClick(categoria)
+        }
     }
 
     override fun getItemCount(): Int {
         return categorias.size
     }
-
 }

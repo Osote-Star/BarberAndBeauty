@@ -58,3 +58,4 @@ class PromocionesFragment : Fragment() {
             }
     }
 }
+

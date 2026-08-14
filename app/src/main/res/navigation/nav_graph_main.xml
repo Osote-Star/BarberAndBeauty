@@ -49,14 +49,14 @@
 
         <argument
             android:name="nombreServicio"
-            app:argType="string" />
-
+            app:argType="string"
+            android:defaultValue="Cita" />
         <argument
             android:name="montoTotal"
-            app:argType="string" />
+            app:argType="string"
+            android:defaultValue="0.0" />
     </fragment>
 
-    <!-- 5. SERVICIOS -->
     <!-- 6. USUARIOS -->
     <fragment
         android:id="@+id/usuariosFragment"

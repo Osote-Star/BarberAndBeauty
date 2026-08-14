@@ -1,5 +1,6 @@
 package com.reservasstyle.app.data.remote
 
+import com.reservasstyle.app.data.remote.dto.CitaRequest
 import com.reservasstyle.app.data.remote.dto.CitaResponse
 import com.reservasstyle.app.data.remote.dto.LoginRequest
 import com.reservasstyle.app.data.remote.dto.LoginResponse
@@ -49,21 +50,20 @@ interface ApiService {
 
     // ---------- CITAS ----------
 
+// ---------- CITAS ----------
+
     @GET("api/Cita")
     suspend fun getCitas(): Response<List<CitaResponse>>
 
     @GET("api/Cita/{id}")
     suspend fun getCitaById(@Path("id") id: Int): Response<CitaResponse>
 
-    // El backend responde Ok("Cita eliminada") -> un JSON string, no un body vacío.
     @DELETE("api/Cita/{id}")
     suspend fun deleteCita(@Path("id") id: Int): Response<String>
 
-    // Crear/editar cita (CitaDTO) se agregan cuando implementes el formulario:
-    // @POST("api/Cita")
-    // suspend fun crearCita(@Body dto: CitaRequest): Response<Unit>
-    // @PUT("api/Cita/{id}")
-    // suspend fun actualizarCita(@Path("id") id: Int, @Body dto: CitaRequest): Response<Unit>
+    // 1. DESCOMENTAR ESTA LÍNEA (Asegúrate de importar CitaRequest)
+    @POST("api/Cita")
+    suspend fun crearCita(@Body dto: CitaRequest): Response<Unit>
 
     @retrofit2.http.PATCH("api/Cita/{id}/aceptar")
     suspend fun aceptarCita(@Path("id") id: Int): Response<Unit>
