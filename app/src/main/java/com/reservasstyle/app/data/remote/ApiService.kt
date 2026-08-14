@@ -5,6 +5,7 @@ import com.reservasstyle.app.data.remote.dto.LoginRequest
 import com.reservasstyle.app.data.remote.dto.LoginResponse
 import com.reservasstyle.app.data.remote.dto.ServicioDetalleResponse
 import com.reservasstyle.app.data.remote.dto.UsuarioResponse
+import com.reservasstyle.app.data.remote.dto.DeviceRegistrationRequest
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.DELETE
@@ -17,6 +18,15 @@ import retrofit2.http.Multipart
 import retrofit2.http.Part
 
 interface ApiService {
+    @POST("api/devices/register")
+    suspend fun registerDevice(@Body request: DeviceRegistrationRequest): Response<Unit>
+
+    @DELETE("api/devices/register")
+    suspend fun unregisterDevice(
+        @retrofit2.http.Header("Authorization") authorization: String,
+        @retrofit2.http.Query("token") token: String
+    ): Response<Unit>
+
     // ---------- AUTH ----------
 
     @POST("api/Auth/login")

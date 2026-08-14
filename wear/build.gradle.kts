@@ -9,11 +9,12 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.reservasstyle.wear"
+        applicationId = "com.reservasstyle.app"
         minSdk = 30
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
+        buildConfigField("String", "API_BASE_URL", "\"http://192.168.1.68:10000/\"")
     }
 
     buildTypes {
@@ -29,7 +30,9 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
+
 }
 
 kotlin {

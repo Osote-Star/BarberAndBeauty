@@ -10,11 +10,11 @@ import com.reservasstyle.wear.presentation.theme.BarberiaWearTheme
  * Solo diseño ejecutable: lista de citas + detalle, con datos mock.
  */
 class MainActivity : ComponentActivity() {
+    companion object { const val EXTRA_CITA_ID = "citaId" }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        
-        // SUSCRIPCIÓN FORZADA PARA PRUEBAS (Evita el problema de emparejamiento de emuladores)
-        com.google.firebase.messaging.FirebaseMessaging.getInstance().subscribeToTopic("empleado_16")
+
+        com.reservasstyle.wear.notifications.WearPushRegistration(applicationContext).registerCurrentDevice()
 
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
             if (checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {

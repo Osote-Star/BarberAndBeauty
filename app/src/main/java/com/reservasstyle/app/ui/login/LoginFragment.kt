@@ -58,19 +58,9 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
                     buttonLogin.text = if (state.isLoading) "" else getString(R.string.login_boton)
 
                     state.loggedInSession?.let { session ->
-                        // 1. Suscribir el celular al Topic de Firebase
-                        com.google.firebase.messaging.FirebaseMessaging.getInstance()
-                            .subscribeToTopic("empleado_${session.idUsuario}")
-                            
-                        // 2. Avisar al reloj (Wear OS) por Bluetooth
                         val context = requireContext().applicationContext
-                        com.google.android.gms.wearable.Wearable.getNodeClient(context).connectedNodes.addOnSuccessListener { nodes ->
-                            val payload = session.idUsuario.toString().toByteArray(Charsets.UTF_8)
-                            val messageClient = com.google.android.gms.wearable.Wearable.getMessageClient(context)
-                            for (node in nodes) {
-                                messageClient.sendMessage(node.id, "/sync_login", payload)
-                            }
-                        }
+                        com.reservasstyle.app.data.notifications.PushRegistration(context).registerCurrentDevice()
+                        com.reservasstyle.app.data.session.WearSessionSync.publish(context, session)
 
                         findNavController().navigate(
                             R.id.mainContainerFragment,

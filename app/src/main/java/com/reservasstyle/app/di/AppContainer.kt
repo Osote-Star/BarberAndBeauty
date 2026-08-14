@@ -5,6 +5,7 @@ import com.reservasstyle.app.data.remote.ApiService
 import com.reservasstyle.app.data.remote.RetrofitClient
 import com.reservasstyle.app.data.repository.AuthRepository
 import com.reservasstyle.app.data.repository.CitaRepository
+import com.reservasstyle.app.data.repository.DeviceRepository
 import com.reservasstyle.app.data.repository.ServicioRepository
 import com.reservasstyle.app.data.repository.UsuarioRepository
 import com.reservasstyle.app.data.session.SessionManager
@@ -30,4 +31,5 @@ class AppContainer(context: Context) {
     val citaRepository: CitaRepository by lazy { CitaRepository(apiService) }
     val servicioRepository: ServicioRepository by lazy { ServicioRepository(apiService) }
     val usuarioRepository: UsuarioRepository by lazy { UsuarioRepository(apiService) }
+    val deviceRepository: DeviceRepository by lazy { DeviceRepository(apiService) }
 }

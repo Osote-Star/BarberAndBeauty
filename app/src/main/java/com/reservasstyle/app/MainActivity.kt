@@ -17,6 +17,8 @@ import androidx.navigation.ui.setupWithNavController
  */
 class MainActivity : AppCompatActivity() {
 
+    companion object { const val EXTRA_CITA_ID = "citaId" }
+
     val container: AppContainer
         get() = (application as BarberiaApplication).container
 
@@ -35,6 +37,14 @@ class MainActivity : AppCompatActivity() {
             if (container.sessionManager.isLoggedIn()) R.id.mainContainerFragment else R.id.loginFragment
         )
         navController.graph = navGraph
+        requestNotificationPermission()
 
+    }
+
+    private fun requestNotificationPermission() {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU &&
+            checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 100)
+        }
     }
 }

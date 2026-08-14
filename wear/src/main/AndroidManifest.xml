@@ -29,28 +29,18 @@
         </activity>
 
         <service
-            android:name=".MyFirebaseMessagingService"
-            android:exported="true">
+            android:name=".notifications.WearFirebaseMessagingService"
+            android:exported="false">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
         </service>
 
-        <receiver
-            android:name=".CitaActionReceiver"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="ACTION_ACEPTAR" />
-                <action android:name="ACTION_DECLINAR" />
-            </intent-filter>
-        </receiver>
-
         <service
-            android:name=".AuthWearableListenerService"
+            android:name=".WearSessionListenerService"
             android:exported="true">
             <intent-filter>
-                <action android:name="com.google.android.gms.wearable.MESSAGE_RECEIVED" />
-                <data android:scheme="wear" android:host="*" android:pathPrefix="/sync_login" />
+                <action android:name="com.google.android.gms.wearable.BIND_LISTENER" />
             </intent-filter>
         </service>
     </application>

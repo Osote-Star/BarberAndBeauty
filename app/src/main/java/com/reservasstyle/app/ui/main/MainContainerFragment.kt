@@ -46,6 +46,8 @@ class MainContainerFragment : Fragment(R.layout.fragment_main_container) {
         toolbar.inflateMenu(R.menu.menu_toolbar)
         toolbar.setOnMenuItemClickListener { item ->
             if (item.itemId == R.id.action_logout) {
+                com.reservasstyle.app.data.notifications.PushRegistration(requireContext()).unregisterCurrentDevice()
+                com.reservasstyle.app.data.session.WearSessionSync.publish(requireContext(), null)
                 container.sessionManager.clearSession()
                 findNavController().navigate(
                     R.id.loginFragment,
