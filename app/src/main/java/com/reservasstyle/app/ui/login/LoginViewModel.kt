@@ -53,6 +53,7 @@ class LoginViewModel(
                         isLoading = false,
                         loggedInSession = result.session
                     )
+                    
                 }
                 is AuthResult.Error -> {
                     _uiState.value = _uiState.value.copy(

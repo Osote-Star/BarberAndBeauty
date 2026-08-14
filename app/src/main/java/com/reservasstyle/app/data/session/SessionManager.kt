@@ -21,6 +21,7 @@ class SessionManager(context: Context) {
             putString(KEY_TOKEN, session.token)
             putString(KEY_EMAIL, session.email)
             putInt(KEY_ROLE, session.role.ordinal)
+            putInt(KEY_ID_USUARIO, session.idUsuario)
         }
     }
 
@@ -29,7 +30,8 @@ class SessionManager(context: Context) {
         val email = prefs.getString(KEY_EMAIL, null) ?: return null
         val roleOrdinal = prefs.getInt(KEY_ROLE, -1)
         val role = UserRole.entries.getOrNull(roleOrdinal) ?: UserRole.DESCONOCIDO
-        return UserSession(email = email, token = token, role = role)
+        val idUsuario = prefs.getInt(KEY_ID_USUARIO, -1)
+        return UserSession(email = email, token = token, role = role, idUsuario = idUsuario)
     }
 
     fun clearSession() {
@@ -43,5 +45,6 @@ class SessionManager(context: Context) {
         private const val KEY_TOKEN = "token"
         private const val KEY_EMAIL = "email"
         private const val KEY_ROLE = "role"
+        private const val KEY_ID_USUARIO = "idUsuario"
     }
 }

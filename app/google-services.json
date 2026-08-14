@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "1029110754229",
+    "project_id": "reservasstyle",
+    "storage_bucket": "reservasstyle.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1029110754229:android:bfbdb57d643ecaec0847fc",
+        "android_client_info": {
+          "package_name": "com.reservasstyle.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDdOTh889dJRcnGok2kmw9t0y0RwNtqvI8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1029110754229:android:4ae6d408bb8353830847fc",
+        "android_client_info": {
+          "package_name": "com.reservasstyle.wear"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDdOTh889dJRcnGok2kmw9t0y0RwNtqvI8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

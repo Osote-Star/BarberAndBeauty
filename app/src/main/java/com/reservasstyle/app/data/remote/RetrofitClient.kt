@@ -25,7 +25,7 @@ import java.util.concurrent.TimeUnit
  */
 object RetrofitClient {
 
-    const val BASE_URL = "https://api-c31m.onrender.com/"
+    const val BASE_URL = "http://192.168.1.68:10000/"
 
     fun create(sessionManager: SessionManager): ApiService {
         val loggingInterceptor = HttpLoggingInterceptor().apply {

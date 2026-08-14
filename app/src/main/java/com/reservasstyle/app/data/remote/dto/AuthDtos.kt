@@ -16,5 +16,6 @@ data class LoginRequest(
 data class LoginResponse(
     val token: String,
     val email: String,
-    val idRol: Int
+    val idRol: Int,
+    val idUsuario: Int
 )

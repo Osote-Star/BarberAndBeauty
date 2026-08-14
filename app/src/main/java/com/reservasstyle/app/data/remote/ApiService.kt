@@ -16,18 +16,7 @@ import okhttp3.RequestBody
 import retrofit2.http.Multipart
 import retrofit2.http.Part
 
-/**
- * Endpoints consumidos de ApiReservasStyle.
- * Cada ruta está verificada contra los Controllers reales del backend
- * (AuthController, CitaController, ServiciosController).
- *
- * Todo lo de GET (lectura) ya está listo para usarse. Lo que falta para el
- * futuro son los formularios de creación/edición (POST/PUT) de cada pantalla,
- * cuyos endpoints ya existen en el backend y solo hay que declararlos aquí
- * cuando los necesites (se agregan siguiendo el mismo patrón que "login").
- */
 interface ApiService {
-
     // ---------- AUTH ----------
 
     @POST("api/Auth/login")
@@ -65,6 +54,12 @@ interface ApiService {
     // suspend fun crearCita(@Body dto: CitaRequest): Response<Unit>
     // @PUT("api/Cita/{id}")
     // suspend fun actualizarCita(@Path("id") id: Int, @Body dto: CitaRequest): Response<Unit>
+
+    @retrofit2.http.PATCH("api/Cita/{id}/aceptar")
+    suspend fun aceptarCita(@Path("id") id: Int): Response<Unit>
+
+    @retrofit2.http.PATCH("api/Cita/{id}/declinar")
+    suspend fun declinarCita(@Path("id") id: Int): Response<Unit>
 
     // ---------- SERVICIOS ----------
 

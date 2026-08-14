@@ -21,5 +21,6 @@ enum class UserRole(val idRol: Int, val etiqueta: String) {
 data class UserSession(
     val email: String,
     val token: String,
-    val role: UserRole
+    val role: UserRole,
+    val idUsuario: Int
 )

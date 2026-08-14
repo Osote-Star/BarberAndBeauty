@@ -35,7 +35,8 @@ class AuthRepository(
                     val session = UserSession(
                         email = body.email,
                         token = body.token,
-                        role = UserRole.fromIdRol(body.idRol)
+                        role = UserRole.fromIdRol(body.idRol),
+                        idUsuario = body.idUsuario
                     )
                     AuthResult.Success(session)
                 } else {
