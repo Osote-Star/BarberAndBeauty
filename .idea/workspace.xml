@@ -122,37 +122,30 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="584b42f2-1f13-4fca-a741-88f6e41bdf22" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.gradle/9.4.1/checksums/checksums.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.4.1/checksums/checksums.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/9.4.1/checksums/md5-checksums.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.4.1/checksums/md5-checksums.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/9.4.1/checksums/sha1-checksums.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.4.1/checksums/sha1-checksums.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/9.4.1/executionHistory/executionHistory.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.4.1/executionHistory/executionHistory.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/9.4.1/executionHistory/executionHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.4.1/executionHistory/executionHistory.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/9.4.1/fileHashes/fileHashes.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.4.1/fileHashes/fileHashes.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/9.4.1/fileHashes/fileHashes.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.4.1/fileHashes/fileHashes.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/9.4.1/fileHashes/resourceHashesCache.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/9.4.1/fileHashes/resourceHashesCache.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/outputFiles.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/outputFiles.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/caches/deviceStreaming.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/caches/deviceStreaming.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/deploymentTargetSelector.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/deploymentTargetSelector.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/app/build.gradle.kts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/AndroidManifest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/AndroidManifest.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/data/notifications/AppFirebaseMessagingService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/data/notifications/AppFirebaseMessagingService.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/data/remote/ApiService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/data/remote/ApiService.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/data/remote/RetrofitClient.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/data/remote/RetrofitClient.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/data/remote/dto/AuthDtos.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/data/remote/dto/AuthDtos.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/data/repository/AuthRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/data/repository/AuthRepository.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/data/session/SessionManager.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/data/session/SessionManager.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/domain/model/UserRole.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/domain/model/UserRole.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/data/remote/dto/ServicioDtos.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/data/remote/dto/ServicioDtos.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/data/repository/CitaRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/data/repository/CitaRepository.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/data/repository/UsuarioRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/data/repository/UsuarioRepository.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/data/session/WearSessionSync.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/data/session/WearSessionSync.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/ui/login/LoginFragment.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/ui/login/LoginFragment.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/ui/login/LoginViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/ui/login/LoginViewModel.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/res/xml/network_security_config.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/xml/network_security_config.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/ui/reservar/ReservarCitaFragment.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/ui/reservar/ReservarCitaFragment.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/ui/reservar/ReservarCitaViewModel.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/ui/reservar/ReservarCitaViewModel.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/ui/servicios/ServicioAdapter.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/ui/servicios/ServicioAdapter.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/ui/servicios/ServiciosAdapter.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/ui/servicios/ServiciosFragment.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/reservasstyle/app/ui/servicios/ServiciosFragment.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/res/values_land/dimens.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/res/values_night/themes.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/local.properties" beforeDir="false" afterPath="$PROJECT_DIR$/local.properties" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/wear/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/wear/build.gradle.kts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/wear/src/main/AndroidManifest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/wear/src/main/AndroidManifest.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/wear/src/main/java/com/reservasstyle/wear/presentation/MainActivity.kt" beforeDir="false" afterPath="$PROJECT_DIR$/wear/src/main/java/com/reservasstyle/wear/presentation/MainActivity.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wear/src/main/java/com/reservasstyle/wear/notifications/WearFirebaseMessagingService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/wear/src/main/java/com/reservasstyle/wear/notifications/WearFirebaseMessagingService.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wear/src/main/java/com/reservasstyle/wear/presentation/citas/CitaDetailScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/wear/src/main/java/com/reservasstyle/wear/presentation/citas/CitaDetailScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wear/src/main/java/com/reservasstyle/wear/presentation/citas/CitasListScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/wear/src/main/java/com/reservasstyle/wear/presentation/citas/CitasListScreen.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/wear/src/main/java/com/reservasstyle/wear/presentation/navigation/WearNavGraph.kt" beforeDir="false" afterPath="$PROJECT_DIR$/wear/src/main/java/com/reservasstyle/wear/presentation/navigation/WearNavGraph.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -162,7 +155,7 @@
   <component name="ClangdSettings">
     <option name="formatViaClangd" value="false" />
   </component>
-  <component name="ExecutionTargetManager" SELECTED_TARGET="device_and_snapshot_combo_box_target[LocalEmulator::path=C:\Users\IXS\.android\avd\Wear_OS_Large_Round.avd]" />
+  <component name="ExecutionTargetManager" SELECTED_TARGET="device_and_snapshot_combo_box_target[LocalEmulator::path=C:\Users\jaime\.android\avd\Wear_OS_XL_Round.avd]" />
   <component name="ExternalProjectsData">
     <projectState path="$PROJECT_DIR$">
       <ProjectState />
@@ -191,9 +184,9 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GradleScriptDefinitionsStorage" workingDir="$PROJECT_DIR$" gradleHome="C:\Users\IXS\.gradle\wrapper\dists\gradle-9.4.1-bin\arn2x92ynaizyzdaamcbpbhtj\gradle-9.4.1" javaHome="C:\Program Files\Android\Android Studio\jbr" gradleVersion="9.4.1" />
+  <component name="GradleScriptDefinitionsStorage" workingDir="$PROJECT_DIR$" gradleHome="C:\Users\jaime\.gradle\wrapper\dists\gradle-9.4.1-bin\arn2x92ynaizyzdaamcbpbhtj\gradle-9.4.1" javaHome="C:\Program Files\Android\Android Studio\jbr" gradleVersion="9.4.1" />
   <component name="ProblemsViewState">
-    <option name="selectedTabId" value="CurrentFile" />
+    <option name="selectedTabId" value="ProjectErrors" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 6,
@@ -216,9 +209,9 @@
     "RunOnceActivity.readMode.enableVisualFormatting": "true",
     "cf.first.check.clang-format": "false",
     "cidr.known.project.marker": "true",
-    "git-widget-placeholder": "Alvaro",
+    "git-widget-placeholder": "Noti",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/ACER/OneDrive/Escritorio/Cuatri 9/Desarrollo para Dispositivos Inteligentes/BarberAndBeauty",
+    "last_opened_file_path": "C:/dev/Alvaro/BarberAndBeauty",
     "settings.editor.selected.configurable": "device.mirroring"
   }
 }]]></component>

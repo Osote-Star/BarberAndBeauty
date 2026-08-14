@@ -25,7 +25,7 @@ import java.util.concurrent.TimeUnit
  */
 object RetrofitClient {
 
-    const val BASE_URL = "http://192.168.1.68:10000/"
+    const val BASE_URL = "https://b4z1fhwq-10000.usw3.devtunnels.ms/"
 
     fun create(sessionManager: SessionManager): ApiService {
         val loggingInterceptor = HttpLoggingInterceptor().apply {

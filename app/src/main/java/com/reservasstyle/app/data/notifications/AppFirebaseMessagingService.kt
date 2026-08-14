@@ -18,8 +18,8 @@ class AppFirebaseMessagingService : FirebaseMessagingService() {
 
     override fun onMessageReceived(message: RemoteMessage) {
         val citaId = message.data["citaId"]?.toIntOrNull() ?: return
-        val title = message.notification?.title ?: "Actualización de cita"
-        val body = message.notification?.body ?: "Tienes una actualización de cita."
+        val title = message.data["title"] ?: "Actualización de cita"
+        val body = message.data["body"] ?: "Tienes una actualización de cita."
         showNotification(title, body, citaId)
     }
 

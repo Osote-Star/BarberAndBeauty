@@ -16,4 +16,7 @@ class CitaRepository(
     // 2. NUEVA FUNCIÓN PARA ENVIAR LA RESERVA AL SERVIDOR
     suspend fun crearCita(nuevaCita: CitaRequest): RepoResult<Unit> =
         safeApiCall { apiService.crearCita(nuevaCita) }
+
+    suspend fun getHorariosDisponibles(empleadoId: Int, servicioSucursalId: Int, fecha: String): RepoResult<List<String>> =
+        safeApiCall { apiService.getHorariosDisponibles(empleadoId, servicioSucursalId, fecha) }
 }

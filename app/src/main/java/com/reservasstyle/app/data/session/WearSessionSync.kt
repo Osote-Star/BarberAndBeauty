@@ -11,7 +11,7 @@ object WearSessionSync {
     fun publish(context: Context, session: UserSession?) {
         val request = PutDataMapRequest.create(PATH).apply {
             dataMap.putLong("updatedAt", System.currentTimeMillis())
-            dataMap.putString("token", session?.token)
+            dataMap.putString("token", session?.token.orEmpty())
             dataMap.putInt("userId", session?.idUsuario ?: -1)
             dataMap.putInt("roleId", session?.role?.idRol ?: -1)
         }.asPutDataRequest().setUrgent()

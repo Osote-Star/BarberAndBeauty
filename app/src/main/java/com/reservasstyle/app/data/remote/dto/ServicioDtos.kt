@@ -6,6 +6,8 @@ package com.reservasstyle.app.data.remote.dto
  * ya trae nombre, sucursal, dirección, horario y precio en un solo objeto.
  */
 data class ServicioDetalleResponse(
+    val idServicioSucursal: Int,
+    val duracionMinutos: Int,
     val nombreServicio: String,
     val sucursal: String,
     val direccion: String,

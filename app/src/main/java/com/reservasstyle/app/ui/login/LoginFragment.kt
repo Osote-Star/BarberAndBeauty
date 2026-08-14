@@ -60,7 +60,10 @@ class LoginFragment : Fragment(R.layout.fragment_login) {
                     state.loggedInSession?.let { session ->
                         val context = requireContext().applicationContext
                         com.reservasstyle.app.data.notifications.PushRegistration(context).registerCurrentDevice()
-                        com.reservasstyle.app.data.session.WearSessionSync.publish(context, session)
+                        com.reservasstyle.app.data.session.WearSessionSync.publish(
+                            context,
+                            session.takeIf { it.role == com.reservasstyle.app.domain.model.UserRole.EMPLEADO }
+                        )
 
                         findNavController().navigate(
                             R.id.mainContainerFragment,

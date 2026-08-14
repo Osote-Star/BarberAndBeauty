@@ -14,4 +14,7 @@ class UsuarioRepository(
 ) {
     suspend fun getUsuarios(): RepoResult<List<UsuarioResponse>> =
         safeApiCall { apiService.getUsuarios() }
+
+    suspend fun getEmpleadosAsignables(): RepoResult<List<UsuarioResponse>> =
+        safeApiCall { apiService.getEmpleadosAsignables() }
 }

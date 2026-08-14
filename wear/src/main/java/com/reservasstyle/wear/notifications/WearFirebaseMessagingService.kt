@@ -25,11 +25,20 @@ class WearFirebaseMessagingService : FirebaseMessagingService() {
         val pendingIntent = PendingIntent.getActivity(this, citaId, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         val notification = NotificationCompat.Builder(this, channelId)
             .setSmallIcon(android.R.drawable.ic_dialog_info)
-            .setContentTitle(message.notification?.title ?: "Actualización de cita")
-            .setContentText(message.notification?.body ?: "Tienes una actualización de cita.")
+            .setContentTitle(message.data["title"] ?: "Actualización de cita")
+            .setContentText(message.data["body"] ?: "Tienes una actualización de cita.")
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)
-            .build()
-        manager.notify(citaId, notification)
+        if (message.data["event"] == "cita_created") {
+            val aceptar = PendingIntent.getBroadcast(this, citaId * 2,
+                Intent(this, WearCitaActionReceiver::class.java).setAction(WearCitaActionReceiver.ACTION_ACCEPT)
+                    .putExtra(WearCitaActionReceiver.EXTRA_CITA_ID, citaId), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+            val rechazar = PendingIntent.getBroadcast(this, citaId * 2 + 1,
+                Intent(this, WearCitaActionReceiver::class.java).setAction(WearCitaActionReceiver.ACTION_DECLINE)
+                    .putExtra(WearCitaActionReceiver.EXTRA_CITA_ID, citaId), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+            notification.addAction(android.R.drawable.ic_menu_close_clear_cancel, "Rechazar", rechazar)
+            notification.addAction(android.R.drawable.ic_menu_send, "Aceptar", aceptar)
+        }
+        manager.notify(citaId, notification.build())
     }
 }

@@ -9,7 +9,7 @@ import com.reservasstyle.app.R
 import com.reservasstyle.app.data.remote.dto.ServicioDetalleResponse
 
 class ServicioAdapter(
-    private val lista: List<ServicioDetalleResponse>
+    private var lista: List<ServicioDetalleResponse>
 ) : RecyclerView.Adapter<ServicioAdapter.ViewHolder>() {
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
@@ -39,5 +39,10 @@ class ServicioAdapter(
         holder.precio.text = "$${servicio.precio}"
         holder.horario.text =
             "${servicio.diaSemana} ${servicio.horaApertura} - ${servicio.horaCierre}"
+    }
+
+    fun updateData(nuevaLista: List<ServicioDetalleResponse>) {
+        lista = nuevaLista
+        notifyDataSetChanged()
     }
 }

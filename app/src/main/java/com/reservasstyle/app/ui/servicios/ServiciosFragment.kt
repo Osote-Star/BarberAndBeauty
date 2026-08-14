@@ -15,7 +15,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.reservasstyle.app.MainActivity
 import com.reservasstyle.app.R
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.reservasstyle.app.data.remote.dto.ServicioDetalleResponse
 import com.reservasstyle.app.ui.categorias.CategoriaAdapter
 import com.reservasstyle.app.ui.common.GenericViewModelFactory

@@ -13,6 +13,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.fragment.findNavController
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
@@ -21,6 +22,8 @@ import com.reservasstyle.app.MainActivity
 import com.reservasstyle.app.R
 import com.reservasstyle.app.ui.common.GenericViewModelFactory
 import com.reservasstyle.app.ui.common.UiState
+import com.reservasstyle.app.data.remote.dto.ServicioDetalleResponse
+import com.reservasstyle.app.data.remote.dto.UsuarioResponse
 import kotlinx.coroutines.launch
 import java.util.Calendar
 
@@ -28,7 +31,14 @@ class ReservarCitaFragment : Fragment(R.layout.fragment_reservar_cita) {
 
     private val viewModel: ReservarCitaViewModel by viewModels {
         val container = (requireActivity() as MainActivity).container
-        GenericViewModelFactory { ReservarCitaViewModel(container.citaRepository) }
+        GenericViewModelFactory {
+            ReservarCitaViewModel(
+                container.citaRepository,
+                container.servicioRepository,
+                container.usuarioRepository,
+                container.sessionManager.getSession()!!.idUsuario
+            )
+        }
     }
 
     // Vistas de la pantalla
@@ -45,6 +55,7 @@ class ReservarCitaFragment : Fragment(R.layout.fragment_reservar_cita) {
     private var idBarberoSeleccionado: Int? = null
     private var fechaSeleccionada: String = ""
     private var horaSeleccionada: String = ""
+    private var duracionServicioSeleccionado: Int = 0
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -71,27 +82,13 @@ class ReservarCitaFragment : Fragment(R.layout.fragment_reservar_cita) {
 
     private fun configurarBotonAtras() {
         btnBack.setOnClickListener {
-            requireActivity().onBackPressedDispatcher.onBackPressed()
+            findNavController().popBackStack()
         }
     }
 
     private fun configurarDropdowns() {
-        val servicios = listOf("Corte Hombre Clásico", "Corte Mujer en Capas", "Perfilado de Barbería")
-        val adapterServicios = ArrayAdapter(requireContext(), android.R.layout.simple_dropdown_item_1line, servicios)
-        autoServicio.setAdapter(adapterServicios)
-
-        autoServicio.setOnItemClickListener { _, _, position, _ ->
-            idServicioSeleccionado = position + 1
-        }
-
-        val barberos = listOf("Carlos", "Luis", "Ana")
-        val adapterBarberos = ArrayAdapter(requireContext(), android.R.layout.simple_dropdown_item_1line, barberos)
-        autoBarbero.setAdapter(adapterBarberos)
-
-        autoBarbero.setOnItemClickListener { _, _, position, _ ->
-            idBarberoSeleccionado = position + 1
-            simularBusquedaDeHorarios()
-        }
+        autoServicio.setOnClickListener { autoServicio.showDropDown() }
+        autoBarbero.setOnClickListener { autoBarbero.showDropDown() }
     }
 
     private fun configurarSelectorFecha() {
@@ -104,7 +101,7 @@ class ReservarCitaFragment : Fragment(R.layout.fragment_reservar_cita) {
                     fechaSeleccionada = fechaFormateada
                     editFecha.setText(fechaFormateada)
 
-                    simularBusquedaDeHorarios()
+                    buscarHorariosDisponibles()
                 },
                 calendario.get(Calendar.YEAR),
                 calendario.get(Calendar.MONTH),
@@ -126,9 +123,11 @@ class ReservarCitaFragment : Fragment(R.layout.fragment_reservar_cita) {
         }
     }
 
-    private fun simularBusquedaDeHorarios() {
-        if (idBarberoSeleccionado != null && fechaSeleccionada.isNotEmpty()) {
-            viewModel.obtenerHorariosDisponibles(idBarberoSeleccionado!!, fechaSeleccionada)
+    private fun buscarHorariosDisponibles() {
+        horaSeleccionada = ""
+        chipGroupHorarios.clearCheck()
+        if (idBarberoSeleccionado != null && idServicioSeleccionado != null && fechaSeleccionada.isNotEmpty()) {
+            viewModel.obtenerHorariosDisponibles(idBarberoSeleccionado!!, idServicioSeleccionado!!, fechaSeleccionada)
         }
     }
 
@@ -141,7 +140,8 @@ class ReservarCitaFragment : Fragment(R.layout.fragment_reservar_cita) {
                     idServicio = idServicioSeleccionado!!,
                     idBarbero = idBarberoSeleccionado!!,
                     fecha = fechaSeleccionada,
-                    horaInicio = horaSeleccionada
+                    horaInicio = horaSeleccionada,
+                    duracionMinutos = duracionServicioSeleccionado
                 )
             } else {
                 Toast.makeText(requireContext(), "Por favor, completa todos los campos", Toast.LENGTH_SHORT).show()
@@ -162,6 +162,26 @@ class ReservarCitaFragment : Fragment(R.layout.fragment_reservar_cita) {
 
                 // Escuchamos los cambios en los horarios
                 launch {
+                    viewModel.serviciosState.collect { state ->
+                        when (state) {
+                            is UiState.Success -> configurarServicios(state.data)
+                            is UiState.Error -> Toast.makeText(requireContext(), state.message, Toast.LENGTH_SHORT).show()
+                            is UiState.Loading -> Unit
+                        }
+                    }
+                }
+
+                launch {
+                    viewModel.empleadosState.collect { state ->
+                        when (state) {
+                            is UiState.Success -> configurarEmpleados(state.data)
+                            is UiState.Error -> Toast.makeText(requireContext(), state.message, Toast.LENGTH_SHORT).show()
+                            is UiState.Loading -> Unit
+                        }
+                    }
+                }
+
+                launch {
                     viewModel.horariosState.collect { state ->
                         when (state) {
                             is UiState.Loading -> {
@@ -169,6 +189,9 @@ class ReservarCitaFragment : Fragment(R.layout.fragment_reservar_cita) {
                             }
                             is UiState.Success -> {
                                 dibujarChipsDeHorario(state.data)
+                                if (state.data.isEmpty()) {
+                                    Toast.makeText(requireContext(), "No hay horarios disponibles para esta fecha", Toast.LENGTH_SHORT).show()
+                                }
                             }
                             is UiState.Error -> {
                                 Toast.makeText(requireContext(), state.message, Toast.LENGTH_SHORT).show()
@@ -216,6 +239,25 @@ class ReservarCitaFragment : Fragment(R.layout.fragment_reservar_cita) {
             val chip = layoutInflater.inflate(R.layout.item_chip_horario, chipGroupHorarios, false) as Chip
             chip.text = hora
             chipGroupHorarios.addView(chip)
+        }
+    }
+
+    private fun configurarServicios(servicios: List<ServicioDetalleResponse>) {
+        val adapter = ArrayAdapter(requireContext(), android.R.layout.simple_dropdown_item_1line, servicios.map { it.nombreServicio })
+        autoServicio.setAdapter(adapter)
+        autoServicio.setOnItemClickListener { _, _, position, _ ->
+            idServicioSeleccionado = servicios[position].idServicioSucursal
+            duracionServicioSeleccionado = servicios[position].duracionMinutos
+            buscarHorariosDisponibles()
+        }
+    }
+
+    private fun configurarEmpleados(empleados: List<UsuarioResponse>) {
+        val adapter = ArrayAdapter(requireContext(), android.R.layout.simple_dropdown_item_1line, empleados.map { "${it.nombre} ${it.apellido}".trim() })
+        autoBarbero.setAdapter(adapter)
+        autoBarbero.setOnItemClickListener { _, _, position, _ ->
+            idBarberoSeleccionado = empleados[position].idUsuario
+            buscarHorariosDisponibles()
         }
     }
 }

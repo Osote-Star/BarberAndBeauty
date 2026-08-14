@@ -36,6 +36,9 @@ interface ApiService {
     @GET("api/Auth/Usuarios")
     suspend fun getUsuarios(): Response<List<UsuarioResponse>>
 
+    @GET("api/Auth/empleados-asignables")
+    suspend fun getEmpleadosAsignables(): Response<List<UsuarioResponse>>
+
     @Multipart
     @POST("api/Auth/register")
     suspend fun register(
@@ -64,6 +67,13 @@ interface ApiService {
     // 1. DESCOMENTAR ESTA LÍNEA (Asegúrate de importar CitaRequest)
     @POST("api/Cita")
     suspend fun crearCita(@Body dto: CitaRequest): Response<Unit>
+
+    @GET("api/Cita/horarios-disponibles")
+    suspend fun getHorariosDisponibles(
+        @retrofit2.http.Query("empleadoId") empleadoId: Int,
+        @retrofit2.http.Query("servicioSucursalId") servicioSucursalId: Int,
+        @retrofit2.http.Query("fecha") fecha: String
+    ): Response<List<String>>
 
     @retrofit2.http.PATCH("api/Cita/{id}/aceptar")
     suspend fun aceptarCita(@Path("id") id: Int): Response<Unit>
